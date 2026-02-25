@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace W7MVC_CRUD_TwoTalbes.Models
 {
@@ -20,6 +21,9 @@ namespace W7MVC_CRUD_TwoTalbes.Models
         [StringLength(20)]
         [Phone(ErrorMessage = "Invalid Phone Number")]
         public string PhoneNumber { get; set; }
+
+        [ForeignKey("Property")]
+        public int PropertyID { get; set; }
 
         //Navigation property to associate Tenant with a Property
         public virtual Property? Property { get; set; }
